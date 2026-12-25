@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grade Prediction System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Student Grade Prediction System</h1>
+        <p>MSc Computer Science Project</p>
+    </header>
+
+    <main class="container">
+        <section class="intro">
+            <h2>Predict a Student's Final Mathematics Grade</h2>
+            <p>Enter the student information below. The trained Random Forest model will predict the final grade (G3) from 0 to 20.</p>
+        </section>
+
+        <form id="predictionForm">
+            <div class="form-grid">
+                <label>School
+                    <select id="school" required>
+                        <option value="GP">Gabriel Pereira (GP)</option>
+                        <option value="MS">Mousinho da Silveira (MS)</option>
+                    </select>
+                </label>
+
+                <label>Sex
+                    <select id="sex" required>
+                        <option value="F">Female</option>
+                        <option value="M">Male</option>
+                    </select>
+                </label>
+
+                <label>Age
+                    <input id="age" type="number" min="15" max="22" value="17" required>
+                </label>
+
+                <label>Home Address
+                    <select id="address" required>
+                        <option value="U">Urban</option>
+                        <option value="R">Rural</option>
+                    </select>
+                </label>
+
+                <label>Travel Time
+                    <select id="traveltime" required>
+                        <option value="1">Less than 15 minutes</option>
+                        <option value="2">15 to 30 minutes</option>
+                        <option value="3">30 minutes to 1 hour</option>
+                        <option value="4">More than 1 hour</option>
+                    </select>
+                </label>
+
+                <label>Weekly Study Time
+                    <select id="studytime" required>
+                        <option value="1">Less than 2 hours</option>
+                        <option value="2" selected>2 to 5 hours</option>
+                        <option value="3">5 to 10 hours</option>
+                        <option value="4">More than 10 hours</option>
+                    </select>
+                </label>
+
+                <label>Previous Class Failures
+                    <input id="failures" type="number" min="0" max="4" value="0" required>
+                </label>
+
+                <label>School Educational Support
+                    <select id="schoolsup" required>
+                        <option value="no">No</option>
+                        <option value="yes">Yes</option>
+                    </select>
+                </label>
+
+                <label>Extra Paid Classes
+                    <select id="paid" required>
+                        <option value="no">No</option>
+                        <option value="yes">Yes</option>
+                    </select>
+                </label>
+
+                <label>Extracurricular Activities
+                    <select id="activities" required>
+                        <option value="no">No</option>
+                        <option value="yes">Yes</option>
+                    </select>
+                </label>
+
+                <label>Wants Higher Education
+                    <select id="higher" required>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </label>
+
+                <label>Internet Access at Home
+                    <select id="internet" required>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </label>
+
+                <label>Number of Absences
+                    <input id="absences" type="number" min="0" max="93" value="4" required>
+                </label>
+
+                <label>First Period Grade (G1)
+                    <input id="G1" type="number" min="0" max="20" value="10" required>
+                </label>
+
+                <label>Second Period Grade (G2)
+                    <input id="G2" type="number" min="0" max="20" value="11" required>
+                </label>
+            </div>
+
+            <button id="predictButton" type="submit">Predict Final Grade</button>
+            <p id="errorMessage" class="error" role="alert"></p>
+        </form>
+
+        <section id="resultCard" class="result-card hidden" aria-live="polite">
+            <h2>Prediction Result</h2>
+            <div class="grade-line">
+                <span id="predictedGrade">0.0</span><small>/ 20</small>
+            </div>
+            <div class="grade-bar"><div id="gradeFill"></div></div>
+            <p id="resultMessage"></p>
+            <small>This prediction supports educational review and should not be used as an automatic decision.</small>
+        </section>
+
+        <section class="model-info">
+            <h2>Model Information</h2>
+            <div class="info-grid">
+                <div><strong>Random Forest</strong><span>Selected model</span></div>
+                <div><strong>300</strong><span>Decision trees</span></div>
+                <div><strong>395</strong><span>Student records</span></div>
+                <div><strong>0.863</strong><span>Test R²</span></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Developed by Manikanth Kurella · M01090568 · Middlesex University</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "students": 395,
+  "features": 15,
+  "model": "Random Forest Regressor",
+  "trees": 300,
+  "test_mae": 1.001,
+  "test_rmse": 1.677,
+  "test_r2": 0.863,
+  "cv_r2_mean": 0.889,
+  "cv_r2_std": 0.037
+}
